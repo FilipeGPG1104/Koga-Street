@@ -1,0 +1,70 @@
+:root{
+  --bg:#0a0a0a;
+  --bg-alt:#111111;
+  --line:rgba(255,255,255,.08);
+  --chrome-1:#f2f2f2;
+  --chrome-2:#8f8f8f;
+  --chrome-3:#dcdcdc;
+  --accent:#ff3d2e; /* vermelho spray-paint */
+  --muted:rgba(255,255,255,.6);
+}
+
+html{ scroll-behavior:smooth; }
+body{ background:var(--bg); font-family:'Inter',sans-serif; color:#fff; }
+.font-display{ font-family:'Anton',sans-serif; letter-spacing:.01em; }
+
+/* Texto cromado, igual ao efeito da logo */
+.chrome-text{
+  background:linear-gradient(180deg,#ffffff 0%, #cfcfcf 25%, #7a7a7a 50%, #e8e8e8 75%, #9a9a9a 100%);
+  -webkit-background-clip:text; background-clip:text; color:transparent;
+  filter:drop-shadow(0 2px 12px rgba(255,255,255,.08));
+}
+
+/* Linhas de grade verticais sutis */
+.grid-lines::before,.grid-lines::after,.grid-lines .mid{
+  content:''; position:absolute; top:0; bottom:0; width:1px; background:var(--line);
+}
+.grid-lines::before{ left:25%; }
+.grid-lines::after{ left:75%; }
+.grid-lines .mid{ left:50%; }
+
+/* Marquee (faixa em movimento) */
+.marquee-track{ display:flex; width:200%; animation:marquee 22s linear infinite; }
+@keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+/* Card "liquid glass" usado no login/feedback/admin */
+.glass{
+  position:relative;
+  background:rgba(255,255,255,.02);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 1px rgba(255,255,255,.08);
+  border-radius:20px;
+}
+.glass::before{
+  content:''; position:absolute; inset:0; border-radius:20px; padding:1.4px;
+  background:linear-gradient(180deg, rgba(255,255,255,.35), rgba(255,255,255,0) 60%);
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude;
+  pointer-events:none;
+}
+
+.stamp{
+  transform:rotate(-8deg);
+  border:2px solid var(--accent);
+  color:var(--accent);
+}
+
+::selection{ background:var(--accent); color:#0a0a0a; }
+
+.scrollbar-none::-webkit-scrollbar{ display:none; }
+.scrollbar-none{ -ms-overflow-style:none; scrollbar-width:none; }
+
+input:focus, textarea:focus, select:focus{ outline:2px solid var(--accent); outline-offset:2px; }
+
+.skeleton{
+  background:linear-gradient(90deg, rgba(255,255,255,.04) 25%, rgba(255,255,255,.08) 37%, rgba(255,255,255,.04) 63%);
+  background-size:400% 100%;
+  animation:skeleton-loading 1.4s ease infinite;
+}
+@keyframes skeleton-loading{ 0%{ background-position:100% 50%; } 100%{ background-position:0 50%; } }

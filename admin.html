@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Koga Street — Admin</title>
+<meta name="robots" content="noindex, nofollow" />
+
+<link rel="icon" href="assets/img/koga-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="antialiased">
+
+<!-- =========================================================
+     Tela de login do admin
+     Nenhum link do site público aponta pra esta página de
+     propósito — o acesso é só por quem sabe a URL /admin.html.
+     Isso NÃO substitui autenticação de verdade: quem garante a
+     segurança é o backend, checando a role "admin" do usuário
+     em ENDPOINTS.authMe a cada carregamento (ver js/admin.js).
+========================================================= -->
+<div id="adminGate" class="min-h-screen flex items-center justify-center px-4">
+  <div class="glass w-full max-w-sm p-8">
+    <div class="flex items-center gap-3 mb-6">
+      <img src="assets/img/koga-logo.png" alt="Koga Street" class="w-8 h-8 rounded-full" />
+      <span class="font-display text-lg">KOGA STREET ADMIN</span>
+    </div>
+    <form id="adminLoginForm" class="space-y-4" onsubmit="return handleAdminLogin(event)">
+      <input required type="email" name="email" placeholder="E-mail" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm placeholder:text-white/30" />
+      <input required type="password" name="password" placeholder="Senha" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm placeholder:text-white/30" />
+      <button type="submit" class="w-full py-3 rounded-full bg-[var(--accent)] text-[#0a0a0a] font-display uppercase text-sm">Entrar</button>
+    </form>
+    <p id="adminLoginError" class="text-xs text-[var(--accent)] mt-3 hidden"></p>
+  </div>
+</div>
+
+<!-- =========================================================
+     Painel (só aparece depois que js/admin.js confirma,
+     com o backend, que o usuário logado tem role "admin")
+========================================================= -->
+<div id="adminContent" class="hidden max-w-6xl mx-auto px-6 py-10">
+  <div class="flex items-center justify-between mb-8">
+    <h2 class="font-display text-3xl uppercase">Painel Admin</h2>
+    <button onclick="logoutAdmin()" class="px-4 py-2 rounded-full border border-white/20 text-sm hover:border-white/50">Sair</button>
+  </div>
+
+  <div class="grid sm:grid-cols-3 gap-4 mb-10">
+    <div class="glass p-5"><span class="text-xs text-white/40">Produtos</span><p id="statProducts" class="font-display text-3xl mt-1">—</p></div>
+    <div class="glass p-5"><span class="text-xs text-white/40">Avaliações</span><p id="statFeedback" class="font-display text-3xl mt-1">—</p></div>
+    <div class="glass p-5"><span class="text-xs text-white/40">Pedidos</span><p id="statOrders" class="font-display text-3xl mt-1">—</p></div>
+  </div>
+
+  <h3 class="font-display text-xl uppercase mb-4">Produtos cadastrados</h3>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm text-left border-collapse">
+      <thead class="text-white/40 border-b border-white/10">
+        <tr><th class="py-2 pr-4">Nome</th><th class="py-2 pr-4">Preço</th><th class="py-2 pr-4">Tamanhos</th></tr>
+      </thead>
+      <tbody id="adminProductsTable" class="divide-y divide-white/5"></tbody>
+    </table>
+  </div>
+</div>
+
+<script type="module" src="js/admin.js"></script>
+</body>
+</html>

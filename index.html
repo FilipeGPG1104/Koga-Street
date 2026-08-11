@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Koga Street</title>
+
+<link rel="icon" href="assets/img/koga-logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body class="antialiased overflow-x-hidden">
+
+<!-- =========================================================
+     FAIXA SUPERIOR (marquee)
+========================================================= -->
+<div class="bg-[var(--accent)] text-[#0a0a0a] font-display text-xs sm:text-sm py-2 overflow-hidden">
+  <div class="marquee-track whitespace-nowrap">
+    <div class="flex items-center gap-8 pr-8">
+      <span>FRETE GRÁTIS ACIMA DE R$ 250</span><span>•</span>
+      <span>NOVA COLEÇÃO DISPONÍVEL</span><span>•</span>
+      <span>PAGAMENTO VIA PIX</span><span>•</span>
+      <span>KOGA STREET</span><span>•</span>
+      <span>FRETE GRÁTIS ACIMA DE R$ 250</span><span>•</span>
+      <span>NOVA COLEÇÃO DISPONÍVEL</span><span>•</span>
+      <span>PAGAMENTO VIA PIX</span><span>•</span>
+      <span>KOGA STREET</span><span>•</span>
+    </div>
+    <div class="flex items-center gap-8 pr-8" aria-hidden="true">
+      <span>FRETE GRÁTIS ACIMA DE R$ 250</span><span>•</span>
+      <span>NOVA COLEÇÃO DISPONÍVEL</span><span>•</span>
+      <span>PAGAMENTO VIA PIX</span><span>•</span>
+      <span>KOGA STREET</span><span>•</span>
+      <span>FRETE GRÁTIS ACIMA DE R$ 250</span><span>•</span>
+      <span>NOVA COLEÇÃO DISPONÍVEL</span><span>•</span>
+      <span>PAGAMENTO VIA PIX</span><span>•</span>
+      <span>KOGA STREET</span><span>•</span>
+    </div>
+  </div>
+</div>
+
+<!-- =========================================================
+     HEADER
+========================================================= -->
+<header class="sticky top-0 z-40 bg-[var(--bg)]/80 backdrop-blur-md border-b border-white/10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between">
+    <a href="#top" class="flex items-center gap-3">
+      <img src="assets/img/koga-logo.png" alt="Koga Street" class="w-9 h-9 rounded-full object-cover" />
+      <span class="font-display text-lg tracking-wide">KOGA STREET</span>
+    </a>
+
+    <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <a href="#drops" class="hover:text-[var(--accent)] transition-colors">DROPS</a>
+      <a href="#feedback" class="hover:text-[var(--accent)] transition-colors">AVALIAÇÕES</a>
+      <a href="#instagram" class="hover:text-[var(--accent)] transition-colors">INSTAGRAM</a>
+      <a href="#sobre" class="hover:text-[var(--accent)] transition-colors">SOBRE</a>
+    </nav>
+
+    <div class="hidden md:flex items-center gap-4">
+      <a href="https://www.instagram.com/koga.street/" target="_blank" rel="noopener" class="p-2 rounded-full border border-white/15 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" aria-label="Instagram da Koga Street">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+      </a>
+      <div id="authSlotDesktop" class="flex items-center gap-3">
+        <!-- Preenchido dinamicamente por js/auth.js (botão Entrar ou Olá + Sair) -->
+        <button onclick="openAuth('login')" class="px-5 py-2 rounded-full bg-white text-[#0a0a0a] text-sm font-bold hover:bg-[var(--accent)] transition-colors">ENTRAR</button>
+      </div>
+    </div>
+
+    <button class="md:hidden" onclick="toggleMobileMenu()" aria-label="Abrir menu">
+      <i data-lucide="menu" class="w-6 h-6"></i>
+    </button>
+  </div>
+</header>
+
+<!-- Menu mobile fullscreen -->
+<div id="mobileMenu" class="fixed inset-0 z-50 bg-[#0a0a0a] hidden flex-col">
+  <div class="flex items-center justify-between px-5 h-16 border-b border-white/10">
+    <span class="font-display text-lg">KOGA STREET</span>
+    <button onclick="toggleMobileMenu()" aria-label="Fechar menu"><i data-lucide="x" class="w-6 h-6"></i></button>
+  </div>
+  <div class="flex flex-col items-start gap-6 px-8 py-10 text-2xl font-display">
+    <a href="#drops" onclick="toggleMobileMenu()">DROPS</a>
+    <a href="#feedback" onclick="toggleMobileMenu()">AVALIAÇÕES</a>
+    <a href="#instagram" onclick="toggleMobileMenu()">INSTAGRAM</a>
+    <a href="#sobre" onclick="toggleMobileMenu()">SOBRE</a>
+    <button onclick="toggleMobileMenu(); openAuth('login')" class="mt-4 px-6 py-3 rounded-full bg-white text-[#0a0a0a] text-base font-bold">ENTRAR</button>
+  </div>
+</div>
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+<section id="top" class="relative min-h-[92vh] flex items-center overflow-hidden grid-lines">
+  <div class="mid absolute"></div>
+
+  <svg class="absolute top-0 left-1/2 -translate-x-1/2 w-[1200px] max-w-none opacity-60 pointer-events-none" viewBox="0 0 1200 500">
+    <defs>
+      <filter id="blur1"><feGaussianBlur stdDeviation="60" /></filter>
+      <radialGradient id="glow1" cx="50%" cy="0%" r="70%">
+        <stop offset="0%" stop-color="#ff3d2e" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#ff3d2e" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <ellipse cx="600" cy="0" rx="500" ry="260" fill="url(#glow1)" filter="url(#blur1)"/>
+  </svg>
+
+  <div class="absolute inset-0 bg-gradient-to-b from-transparent via-transparent to-[var(--bg)]"></div>
+  <div class="absolute inset-0 bg-gradient-to-r from-[var(--bg)] via-transparent to-[var(--bg)]"></div>
+
+  <div class="relative max-w-7xl mx-auto px-5 sm:px-8 w-full grid md:grid-cols-2 gap-10 items-center pt-10">
+    <div>
+      <span class="stamp inline-block px-3 py-1 rounded-full text-[11px] font-bold font-display tracking-widest">FEITO PARA A RUA</span>
+
+      <h1 class="font-display uppercase leading-[0.92] mt-6 text-[15vw] sm:text-[9vw] md:text-[5.2vw] chrome-text">
+        VISTA A<br/>ATITUDE<span style="-webkit-text-fill-color:var(--accent);">.</span>
+      </h1>
+
+      <p class="mt-6 text-sm sm:text-base text-white/60 max-w-md">
+        Roupas e camisas autorais direto da rua para o seu guarda-roupa.
+        Peças limitadas, qualidade real e identidade própria.
+      </p>
+
+      <div class="mt-8 flex items-center gap-4">
+        <a href="#drops" class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--accent)] text-[#0a0a0a] font-display uppercase text-sm tracking-wide hover:brightness-110 transition">
+          Ver Drops <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <a href="https://www.instagram.com/koga.street/" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/20 text-sm font-medium hover:border-white/50 transition">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> @koga.street
+        </a>
+      </div>
+    </div>
+
+    <div class="flex justify-center md:justify-end">
+      <div class="glass w-[240px] h-[240px] sm:w-[280px] sm:h-[280px] flex items-center justify-center translate-y-[-10px]">
+        <img src="assets/img/koga-logo.png" alt="Koga Street" class="w-3/4 h-3/4 object-contain" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     DROPS / PRODUTOS
+========================================================= -->
+<section id="drops" class="max-w-7xl mx-auto px-5 sm:px-8 py-24 border-t border-white/10">
+  <div class="flex items-end justify-between mb-10 flex-wrap gap-4">
+    <div>
+      <span class="text-[11px] font-bold tracking-widest text-[var(--accent)]">COLEÇÃO ATUAL</span>
+      <h2 class="font-display text-4xl sm:text-5xl uppercase mt-2">Drops</h2>
+    </div>
+    <p class="text-white/50 text-sm max-w-xs">Peças em estoque limitado. Tamanhos podem esgotar a qualquer momento.</p>
+  </div>
+
+  <!-- Preenchido dinamicamente por js/products.js a partir do seu banco de dados -->
+  <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+</section>
+
+<!-- =========================================================
+     INSTAGRAM
+========================================================= -->
+<section id="instagram" class="border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-20 flex flex-col md:flex-row items-center justify-between gap-8">
+    <div>
+      <span class="text-[11px] font-bold tracking-widest text-[var(--accent)]">SIGA A KOGA</span>
+      <h2 class="font-display text-3xl sm:text-4xl uppercase mt-2">@koga.street</h2>
+      <p class="text-white/50 text-sm mt-2 max-w-md">Lançamentos, bastidores e novidades saem primeiro no Instagram.</p>
+    </div>
+    <a href="https://www.instagram.com/koga.street/" target="_blank" rel="noopener"
+       class="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white text-[#0a0a0a] font-display uppercase text-sm hover:bg-[var(--accent)] transition">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg> Seguir no Instagram
+    </a>
+  </div>
+</section>
+
+<!-- =========================================================
+     FEEDBACK / AVALIAÇÕES
+========================================================= -->
+<section id="feedback" class="max-w-7xl mx-auto px-5 sm:px-8 py-24 border-t border-white/10">
+  <span class="text-[11px] font-bold tracking-widest text-[var(--accent)]">O QUE DIZEM</span>
+  <h2 class="font-display text-4xl sm:text-5xl uppercase mt-2 mb-10">Avaliações</h2>
+
+  <div class="grid md:grid-cols-2 gap-10">
+    <!-- Preenchido dinamicamente por js/feedback.js -->
+    <div id="feedbackList" class="space-y-4 max-h-[520px] overflow-y-auto pr-2 scrollbar-none"></div>
+
+    <div class="glass p-6 sm:p-8 h-fit">
+      <h3 class="font-display text-xl uppercase mb-1">Deixe sua avaliação</h3>
+      <p class="text-xs text-white/40 mb-5">Sua avaliação é enviada direto para o nosso sistema.</p>
+      <form id="feedbackForm" class="space-y-4" onsubmit="return handleFeedbackSubmit(event)">
+        <input required name="name" type="text" placeholder="Seu nome" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm placeholder:text-white/30" />
+        <div class="flex items-center gap-1" id="starPicker"></div>
+        <textarea required name="message" rows="4" placeholder="Conte como foi sua experiência..." class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm placeholder:text-white/30 resize-none"></textarea>
+        <button type="submit" class="w-full py-3 rounded-full bg-[var(--accent)] text-[#0a0a0a] font-display uppercase text-sm hover:brightness-110 transition">
+          Enviar avaliação
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- =========================================================
+     SOBRE
+========================================================= -->
+<section id="sobre" class="border-t border-white/10">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8 py-24 text-center">
+    <span class="text-[11px] font-bold tracking-widest text-[var(--accent)]">A MARCA</span>
+    <h2 class="font-display text-3xl sm:text-4xl uppercase mt-2 mb-4">Sobre a Koga Street</h2>
+    <p class="text-white/60 text-sm sm:text-base leading-relaxed">
+      A Koga Street nasceu da rua para a rua. Cada peça é pensada para representar
+      atitude, identidade e qualidade — sem seguir fórmula, sem repetir ninguém.
+    </p>
+  </div>
+</section>
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+<footer class="border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/40">
+    <span>© 2025 Koga Street. Todos os direitos reservados.</span>
+    <div class="flex items-center gap-5">
+      <a href="https://www.instagram.com/koga.street/" target="_blank" rel="noopener" class="hover:text-white transition-colors">Instagram</a>
+      <span>Feito por <a href="#" class="hover:text-white transition-colors font-semibold">OrbitaNew</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- =========================================================
+     MODAL: LOGIN / REGISTRO
+========================================================= -->
+<div id="authModal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 backdrop-blur-sm px-4">
+  <div class="glass w-full max-w-sm p-8 relative">
+    <button onclick="closeAuth()" class="absolute top-4 right-4 text-white/50 hover:text-white" aria-label="Fechar">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+
+    <div class="flex gap-6 mb-6 text-sm font-bold">
+      <button id="tabLogin" onclick="switchAuthTab('login')" class="pb-1 border-b-2 border-[var(--accent)]">ENTRAR</button>
+      <button id="tabRegister" onclick="switchAuthTab('register')" class="pb-1 border-b-2 border-transparent text-white/40">CRIAR CONTA</button>
+    </div>
+
+    <form id="loginForm" class="space-y-4" onsubmit="return handleAuthSubmit(event,'login')">
+      <input required type="email" name="email" placeholder="E-mail" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm placeholder:text-white/30" />
+      <input required type="password" name="password" placeholder="Senha" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm placeholder:text-white/30" />
+      <button type="submit" class="w-full py-3 rounded-full bg-white text-[#0a0a0a] font-display uppercase text-sm hover:bg-[var(--accent)] transition">Entrar</button>
+    </form>
+
+    <form id="registerForm" class="space-y-4 hidden" onsubmit="return handleAuthSubmit(event,'register')">
+      <input required type="text" name="name" placeholder="Nome completo" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm placeholder:text-white/30" />
+      <input required type="email" name="email" placeholder="E-mail" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm placeholder:text-white/30" />
+      <input required type="password" name="password" placeholder="Senha" class="w-full bg-white/5 border border-white/10 rounded-lg px-4 py-3 text-sm placeholder:text-white/30" />
+      <button type="submit" class="w-full py-3 rounded-full bg-white text-[#0a0a0a] font-display uppercase text-sm hover:bg-[var(--accent)] transition">Criar conta</button>
+    </form>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
