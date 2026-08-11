@@ -100,3 +100,37 @@ export async function submitFeedback({ user_id, name, rating, text }) {
     .select()
     .single();
 }
+
+export async function updateProduct(id, product) {
+  return supabase.from("products").update(product).eq("id", id).select().single();
+}
+
+export async function deleteProduct(id) {
+  return supabase.from("products").delete().eq("id", id);
+}
+
+export async function getAllOrders() {
+  return supabase
+    .from("orders")
+    .select("*, products(name, image_url)")
+    .order("created_at", { ascending: false });
+}
+
+export async function updateOrderStatus(id, status) {
+  return supabase.from("orders").update({ status }).eq("id", id).select().single();
+}
+
+export async function getAllFeedbacks() {
+  return supabase
+    .from("feedbacks")
+    .select("*")
+    .order("created_at", { ascending: false });
+}
+
+export async function updateFeedback(id, changes) {
+  return supabase.from("feedbacks").update(changes).eq("id", id).select().single();
+}
+
+export async function deleteFeedback(id) {
+  return supabase.from("feedbacks").delete().eq("id", id);
+}

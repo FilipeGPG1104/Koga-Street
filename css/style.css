@@ -68,3 +68,18 @@ input:focus, textarea:focus, select:focus{ outline:2px solid var(--accent); outl
   animation:skeleton-loading 1.4s ease infinite;
 }
 @keyframes skeleton-loading{ 0%{ background-position:100% 50%; } 100%{ background-position:0 50%; } }
+
+/* Loja — produto selecionado e carrinho */
+.product-card:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+
+/* Admin */
+.admin-nav{ width:100%; display:flex; align-items:center; gap:.75rem; padding:.8rem 1rem; border-radius:.75rem; color:rgba(255,255,255,.55); font-size:.8rem; text-align:left; transition:.2s; }
+.admin-nav:hover,.admin-nav.active{ background:rgba(255,255,255,.06); color:#fff; }
+.admin-nav.active{ box-shadow:inset 2px 0 0 var(--accent); }
+.admin-input,.admin-select{ width:100%; margin-top:.45rem; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.1); border-radius:.65rem; padding:.75rem 1rem; color:#fff; font-size:.875rem; }
+.admin-input::placeholder{ color:rgba(255,255,255,.25); }
+.admin-select{ margin-top:0; width:auto; min-width:120px; padding:.5rem .7rem; }
+.admin-select option{ background:#111; color:#fff; }
+.icon-action{ display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border:1px solid rgba(255,255,255,.1); border-radius:999px; color:rgba(255,255,255,.55); transition:.2s; }
+.icon-action:hover{ color:#fff; border-color:var(--accent); }
+.icon-action.danger:hover{ color:var(--accent); }

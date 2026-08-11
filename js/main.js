@@ -1,6 +1,7 @@
-import { loadProducts } from "./products.js";
+import { loadProducts, closeProductDetail } from "./products.js";
 import { loadFeedback, renderStarPicker, handleFeedbackSubmit } from "./feedback.js";
 import { openAuth, closeAuth, switchAuthTab, handleAuthSubmit, refreshAuthUI } from "./auth.js";
+import { openCart, closeCart, checkoutCart, updateCartBadge } from "./cart.js";
 import { SITE_CONFIG } from "./config.js";
 
 export function toggleMobileMenu() {
@@ -11,7 +12,6 @@ export function toggleMobileMenu() {
 }
 
 function bindInlineCompatibility() {
-  // Keeps the existing HTML simple while using ES modules.
   Object.assign(window, {
     toggleMobileMenu,
     openAuth,
@@ -19,6 +19,10 @@ function bindInlineCompatibility() {
     switchAuthTab,
     handleAuthSubmit,
     handleFeedbackSubmit,
+    openCart,
+    closeCart,
+    checkoutCart,
+    closeProductDetail,
   });
 }
 
@@ -33,7 +37,10 @@ function fixInstagramLinks() {
 document.addEventListener("DOMContentLoaded", async () => {
   bindInlineCompatibility();
   fixInstagramLinks();
+  updateCartBadge();
   if (window.lucide) window.lucide.createIcons();
+
+  window.addEventListener("koga:open-auth", (event) => openAuth(event.detail?.tab || "login"));
 
   await Promise.all([
     loadProducts(),

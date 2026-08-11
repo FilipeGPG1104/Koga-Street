@@ -65,9 +65,14 @@
       <a href="https://www.instagram.com/koga.street/" target="_blank" rel="noopener" class="p-2 rounded-full border border-white/15 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" aria-label="Instagram da Koga Street">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-4 h-4" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
       </a>
-      <div id="authSlotDesktop" class="flex items-center gap-3">
-        <!-- Preenchido dinamicamente por js/auth.js (botão Entrar ou Olá + Sair) -->
-        <button onclick="openAuth('login')" class="px-5 py-2 rounded-full bg-white text-[#0a0a0a] text-sm font-bold hover:bg-[var(--accent)] transition-colors">ENTRAR</button>
+      <div class="flex items-center gap-3">
+        <button type="button" onclick="openCart()" class="relative p-2 rounded-full border border-white/15 hover:border-[var(--accent)] hover:text-[var(--accent)] transition-colors" aria-label="Abrir carrinho">
+          <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+          <span data-cart-count class="hidden absolute -top-1 -right-1 min-w-4 h-4 px-1 rounded-full bg-[var(--accent)] text-[#0a0a0a] text-[9px] font-bold flex items-center justify-center">0</span>
+        </button>
+        <div id="authSlotDesktop" class="hidden md:flex items-center gap-3">
+          <button onclick="openAuth('login')" class="px-5 py-2 rounded-full bg-white text-[#0a0a0a] text-sm font-bold hover:bg-[var(--accent)] transition-colors">ENTRAR</button>
+        </div>
       </div>
     </div>
 
@@ -88,7 +93,8 @@
     <a href="#feedback" onclick="toggleMobileMenu()">AVALIAÇÕES</a>
     <a href="#instagram" onclick="toggleMobileMenu()">INSTAGRAM</a>
     <a href="#sobre" onclick="toggleMobileMenu()">SOBRE</a>
-    <button onclick="toggleMobileMenu(); openAuth('login')" class="mt-4 px-6 py-3 rounded-full bg-white text-[#0a0a0a] text-base font-bold">ENTRAR</button>
+    <button onclick="toggleMobileMenu(); openCart()" class="mt-4 px-6 py-3 rounded-full border border-white/15 text-base font-bold">ABRIR CARRINHO</button>
+    <button onclick="toggleMobileMenu(); openAuth('login')" class="px-6 py-3 rounded-full bg-white text-[#0a0a0a] text-base font-bold">ENTRAR</button>
   </div>
 </div>
 
@@ -257,6 +263,43 @@
     </form>
   </div>
 </div>
+
+<!-- =========================================================
+     MODAL: PRODUTO SELECIONADO
+========================================================= -->
+<div id="productModal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/80 backdrop-blur-md px-4 py-6 overflow-y-auto">
+  <div class="glass w-full max-w-5xl p-5 sm:p-8 relative my-auto">
+    <button onclick="closeProductDetail()" class="absolute top-4 right-4 z-10 p-2 text-white/50 hover:text-white rounded-full hover:bg-white/10" aria-label="Fechar produto">
+      <i data-lucide="x" class="w-5 h-5"></i>
+    </button>
+    <div id="productModalBody"></div>
+  </div>
+</div>
+
+<!-- =========================================================
+     CARRINHO
+========================================================= -->
+<div id="cartBackdrop" class="fixed inset-0 z-[80] hidden bg-black/70 backdrop-blur-sm" onclick="closeCart()"></div>
+<aside id="cartDrawer" class="fixed right-0 top-0 z-[90] h-full w-full max-w-md bg-[#0b0b0b] border-l border-white/10 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+  <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+    <div>
+      <span class="text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">Seu pedido</span>
+      <h2 class="font-display text-2xl uppercase mt-1">Carrinho</h2>
+    </div>
+    <button onclick="closeCart()" class="p-2 text-white/50 hover:text-white" aria-label="Fechar carrinho"><i data-lucide="x" class="w-5 h-5"></i></button>
+  </div>
+  <div id="cartItems" class="flex-1 overflow-y-auto px-6"></div>
+  <div class="border-t border-white/10 p-6 space-y-4">
+    <div class="flex items-center justify-between">
+      <span class="text-sm text-white/50">Total</span>
+      <strong id="cartTotal" class="font-display text-2xl text-[var(--accent)]">R$ 0,00</strong>
+    </div>
+    <p class="text-[11px] text-white/30">O pedido será criado como pendente. A integração do pagamento via Pix pode ser conectada depois.</p>
+    <button id="checkoutCartBtn" onclick="checkoutCart()" class="w-full py-3.5 rounded-full bg-[var(--accent)] text-[#0a0a0a] font-display uppercase text-sm hover:brightness-110 transition disabled:opacity-50">Finalizar pedido</button>
+  </div>
+</aside>
+
+<div id="cartToast" class="fixed left-1/2 bottom-6 z-[100] -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none px-5 py-3 rounded-full bg-white text-[#0a0a0a] text-xs font-semibold shadow-xl transition-all duration-300"></div>
 
 <script type="module" src="js/main.js"></script>
 </body>
