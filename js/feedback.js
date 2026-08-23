@@ -10,7 +10,7 @@ export async function loadFeedback() {
   const list = document.getElementById("feedbackList");
   if (!list) return;
 
-  list.innerHTML = `<div class="skeleton h-24 rounded-2xl"></div><div class="skeleton h-24 rounded-2xl"></div><div class="skeleton h-24 rounded-2xl"></div>`;
+  list.innerHTML = `<div class="skeleton h-24 rounded-sm border-subtle"></div><div class="skeleton h-24 rounded-sm border-subtle"></div><div class="skeleton h-24 rounded-sm border-subtle"></div>`;
 
   try {
     const { data, error } = await getFeedbacks();
@@ -18,14 +18,14 @@ export async function loadFeedback() {
     renderFeedback(Array.isArray(data) ? data : []);
   } catch (err) {
     console.error("Erro ao carregar avaliações:", err);
-    list.innerHTML = `<div class="text-white/40 text-sm py-6">Não foi possível carregar as avaliações agora.</div>`;
+    list.innerHTML = `<div class="text-[var(--text-muted)] text-sm py-6 font-light">Não foi possível carregar as avaliações no momento.</div>`;
   }
 }
 
 function starRow(rating) {
   return Array.from({ length: 5 })
     .map((_, i) =>
-      `<span aria-hidden="true" class="${i < rating ? "text-[var(--accent)]" : "text-white/20"}">★</span>`
+      `<span aria-hidden="true" class="${i < rating ? "text-[var(--accent)]" : "text-[var(--border-light)]"}">★</span>`
     )
     .join("");
 }
@@ -34,17 +34,19 @@ function renderFeedback(feedbacks) {
   const list = document.getElementById("feedbackList");
 
   if (!feedbacks.length) {
-    list.innerHTML = `<div class="text-white/40 text-sm py-6">Ainda não há avaliações. Seja o primeiro a avaliar!</div>`;
+    list.innerHTML = `<div class="text-[var(--text-muted)] text-sm py-6 font-light">Ainda não há avaliações. Seja a primeira a avaliar!</div>`;
     return;
   }
 
   list.innerHTML = feedbacks.map((f) => `
-    <div class="glass p-5">
-      <div class="flex items-center justify-between mb-2 gap-4">
-        <span class="font-semibold text-sm">${escapeHtml(f.name)}</span>
-        <div class="flex gap-0.5" aria-label="${Number(f.rating) || 0} estrelas">${starRow(Number(f.rating) || 0)}</div>
+    <div class="bg-[var(--bg-alt)] border-subtle p-6 rounded-sm shadow-sm flex flex-col justify-between">
+      <div>
+        <div class="flex gap-0.5 mb-4 text-sm" aria-label="${Number(f.rating) || 0} estrelas">${starRow(Number(f.rating) || 0)}</div>
+        <p class="text-[var(--text-main)] text-sm leading-relaxed font-light italic">"${escapeHtml(f.text)}"</p>
       </div>
-      <p class="text-white/60 text-sm">${escapeHtml(f.text)}</p>
+      <div class="mt-4 pt-4 border-t border-[var(--border-light)]">
+        <span class="font-display text-sm tracking-widest uppercase">${escapeHtml(f.name)}</span>
+      </div>
     </div>
   `).join("");
 }
@@ -55,7 +57,7 @@ export function renderStarPicker() {
 
   el.innerHTML = Array.from({ length: 5 }).map((_, i) => `
     <button type="button" data-rating="${i + 1}" aria-label="${i + 1} estrelas"
-      class="${i < selectedRating ? "text-[var(--accent)]" : "text-white/20"} text-2xl leading-none">
+      class="${i < selectedRating ? "text-[var(--accent)]" : "text-[var(--border-light)]"} text-3xl leading-none transition-colors hover:scale-110">
       ★
     </button>
   `).join("");

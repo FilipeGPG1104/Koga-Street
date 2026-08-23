@@ -7,7 +7,7 @@ export async function loadProducts() {
   const grid = document.getElementById("productsGrid");
   if (!grid) return;
 
-  grid.innerHTML = renderSkeletons(6);
+  grid.innerHTML = renderSkeletons(8);
 
   try {
     const { data, error } = await getProducts();
@@ -17,15 +17,15 @@ export async function loadProducts() {
   } catch (err) {
     console.error("Erro ao carregar produtos:", err);
     grid.innerHTML = `
-      <div class="col-span-full text-center text-white/40 text-sm py-10">
-        Não foi possível carregar os produtos agora.
+      <div class="col-span-full text-center text-[var(--text-muted)] text-sm py-10 font-light">
+        Não foi possível carregar as joias neste momento.
       </div>`;
   }
 }
 
 function renderSkeletons(count) {
   return Array.from({ length: count })
-    .map(() => `<div class="skeleton aspect-[4/5] rounded-2xl border border-white/10"></div>`)
+    .map(() => `<div class="skeleton aspect-[4/5] rounded-sm border-subtle"></div>`)
     .join("");
 }
 
@@ -33,7 +33,7 @@ function renderProducts(products) {
   const grid = document.getElementById("productsGrid");
 
   if (!products.length) {
-    grid.innerHTML = `<div class="col-span-full text-center text-white/40 text-sm py-10">Nenhum produto cadastrado ainda.</div>`;
+    grid.innerHTML = `<div class="col-span-full text-center text-[var(--text-muted)] text-sm py-10 font-light">Nenhuma joia cadastrada no momento.</div>`;
     return;
   }
 
@@ -46,26 +46,21 @@ function renderProducts(products) {
     const image = escapeHtml(p.image_url || "assets/img/koga-logo.png");
     const name = escapeHtml(p.name || "");
     const tag = escapeHtml(p.tag || "");
-    const sizes = Array.isArray(p.sizes) ? p.sizes : [];
 
     return `
-      <article class="product-card group relative bg-white/[0.03] border border-white/10 rounded-2xl overflow-hidden hover:border-white/25 transition-all duration-300 cursor-pointer" data-product-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="Ver ${name}">
-        <div class="aspect-[4/5] overflow-hidden bg-white/[0.02]">
-          <img src="${image}" alt="${name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+      <article class="product-card group flex flex-col bg-[var(--bg-alt)] border-subtle rounded-sm overflow-hidden cursor-pointer" data-product-id="${escapeHtml(p.id)}" tabindex="0" role="button" aria-label="Ver ${name}">
+        <div class="aspect-[4/5] overflow-hidden bg-[var(--bg)] relative">
+          <img src="${image}" alt="${name}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" loading="lazy" />
+          <div class="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
         </div>
-        <div class="p-5">
-          <div class="flex items-start justify-between gap-4">
-            <div>
-              <h3 class="font-display text-lg uppercase leading-tight">${name}</h3>
-              <p class="text-white/40 text-xs mt-1">${tag}</p>
-            </div>
-            <span class="font-display text-[var(--accent)] text-lg whitespace-nowrap">${formattedPrice}</span>
+        <div class="p-6 flex flex-col flex-1">
+          <div class="flex-1">
+            <p class="text-[var(--text-muted)] text-xs tracking-widest uppercase mb-2 font-light">${tag}</p>
+            <h3 class="font-display text-lg text-[var(--text-main)] leading-snug mb-3">${name}</h3>
           </div>
-          <div class="flex items-center justify-between mt-4 gap-3">
-            <div class="flex gap-1 flex-wrap">
-              ${sizes.map((s) => `<span class="text-[10px] border border-white/20 rounded px-2 py-1">${escapeHtml(s)}</span>`).join("")}
-            </div>
-            <span class="text-[10px] uppercase tracking-wider text-white/40">Ver peça</span>
+          <div class="flex items-end justify-between mt-4">
+            <span class="text-[var(--text-main)] font-medium">${formattedPrice}</span>
+            <span class="text-[10px] uppercase tracking-widest text-[var(--accent)] font-bold group-hover:underline underline-offset-4">Ver Detalhes</span>
           </div>
         </div>
       </article>`;
@@ -99,40 +94,38 @@ export function openProductDetail(productId) {
   const image = escapeHtml(product.image_url || "assets/img/koga-logo.png");
 
   body.innerHTML = `
-    <div class="grid md:grid-cols-2 gap-8 items-stretch">
-      <div class="rounded-2xl overflow-hidden bg-white/[0.03] border border-white/10 min-h-[360px] md:min-h-[520px]">
-        <img src="${image}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover" />
+    <div class="md:w-1/2 bg-[var(--bg)]">
+      <img src="${image}" alt="${escapeHtml(product.name)}" class="w-full h-full object-cover" />
+    </div>
+    <div class="md:w-1/2 p-8 sm:p-12 flex flex-col justify-center">
+      <div>
+        <span class="text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">Coleção Exclusiva</span>
+        <h2 class="font-display text-3xl sm:text-4xl mt-3 mb-2 leading-tight text-[var(--text-main)]">${escapeHtml(product.name)}</h2>
+        <p class="text-[var(--text-muted)] text-sm font-light leading-relaxed mb-6">${escapeHtml(product.tag || "Peça exclusiva com design autoral, desenvolvida com o mais alto padrão de qualidade.")}</p>
+        <div class="text-2xl text-[var(--text-main)] font-medium mb-8">${formattedPrice}</div>
+
+        <div class="mb-8">
+          <label class="block text-xs uppercase tracking-widest text-[var(--text-muted)] mb-3">Especificação / Tamanho</label>
+          <div id="productSizePicker" class="flex flex-wrap gap-3">
+            ${sizes.length ? sizes.map((size, index) => `
+              <button type="button" data-size="${escapeHtml(size)}" class="size-option px-5 py-2.5 rounded-sm border ${index === 0 ? "border-[var(--accent)] bg-[var(--accent)] text-white" : "border-subtle text-[var(--text-main)] hover:border-[var(--accent)]/50"} text-xs transition-colors">${escapeHtml(size)}</button>
+            `).join("") : `<span class="text-sm text-[var(--text-muted)] font-light">Tamanho Único Padrão</span>`}
+          </div>
+        </div>
+
+        <div class="mb-10 flex items-center gap-4">
+          <label class="text-xs uppercase tracking-widest text-[var(--text-muted)]" for="productQuantity">Quantidade</label>
+          <div class="flex items-center border-subtle rounded-sm overflow-hidden bg-[var(--bg)]">
+            <button type="button" id="quantityMinus" class="w-10 h-10 hover:bg-[var(--border-light)] transition-colors text-[var(--text-main)]">−</button>
+            <input id="productQuantity" type="number" min="1" max="10" value="1" class="w-12 h-10 text-center bg-transparent border-x border-subtle text-sm text-[var(--text-main)] focus:outline-none" />
+            <button type="button" id="quantityPlus" class="w-10 h-10 hover:bg-[var(--border-light)] transition-colors text-[var(--text-main)]">+</button>
+          </div>
+        </div>
       </div>
-      <div class="flex flex-col justify-between py-2">
-        <div>
-          <span class="text-[10px] uppercase tracking-[0.2em] text-[var(--accent)]">Koga Street</span>
-          <h2 class="font-display text-4xl sm:text-5xl uppercase mt-2 leading-none">${escapeHtml(product.name)}</h2>
-          <p class="text-white/50 text-sm mt-4">${escapeHtml(product.tag || "Peça exclusiva Koga Street.")}</p>
-          <div class="font-display text-2xl text-[var(--accent)] mt-6">${formattedPrice}</div>
 
-          <div class="mt-7">
-            <label class="block text-xs uppercase tracking-widest text-white/40 mb-3">Tamanho</label>
-            <div id="productSizePicker" class="flex flex-wrap gap-2">
-              ${sizes.length ? sizes.map((size, index) => `
-                <button type="button" data-size="${escapeHtml(size)}" class="size-option px-4 py-2 rounded-full border ${index === 0 ? "border-[var(--accent)] bg-[var(--accent)] text-[#0a0a0a]" : "border-white/15 text-white"} text-xs font-bold transition">${escapeHtml(size)}</button>
-              `).join("") : `<span class="text-sm text-white/40">Tamanho único</span>`}
-            </div>
-          </div>
-
-          <div class="mt-6 flex items-center gap-3">
-            <label class="text-xs uppercase tracking-widest text-white/40" for="productQuantity">Quantidade</label>
-            <div class="flex items-center border border-white/15 rounded-full overflow-hidden">
-              <button type="button" id="quantityMinus" class="w-9 h-9 hover:bg-white/10">−</button>
-              <input id="productQuantity" type="number" min="1" max="20" value="1" class="w-12 h-9 text-center bg-transparent border-x border-white/10 text-sm" />
-              <button type="button" id="quantityPlus" class="w-9 h-9 hover:bg-white/10">+</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="mt-8 space-y-3">
-          <button type="button" id="addProductToCart" class="w-full py-3.5 rounded-full bg-[var(--accent)] text-[#0a0a0a] font-display uppercase text-sm hover:brightness-110 transition">Adicionar ao carrinho</button>
-          <button type="button" id="buyProductNow" class="w-full py-3.5 rounded-full border border-white/15 text-white font-display uppercase text-sm hover:border-white/40 transition">Comprar agora</button>
-        </div>
+      <div class="space-y-4 mt-auto">
+        <button type="button" id="addProductToCart" class="btn-primary w-full py-4 rounded-sm font-display uppercase tracking-widest text-sm shadow-md shadow-[var(--accent)]/10">Adicionar à Sacola</button>
+        <button type="button" id="buyProductNow" class="btn-outline w-full py-4 rounded-sm font-display uppercase tracking-widest text-sm bg-[var(--bg-alt)]">Comprar Agora</button>
       </div>
     </div>`;
 
@@ -141,11 +134,11 @@ export function openProductDetail(productId) {
     button.addEventListener("click", () => {
       selectedSize = button.dataset.size;
       body.querySelectorAll(".size-option").forEach((item) => {
-        item.classList.remove("border-[var(--accent)]", "bg-[var(--accent)]", "text-[#0a0a0a]");
-        item.classList.add("border-white/15", "text-white");
+        item.classList.remove("border-[var(--accent)]", "bg-[var(--accent)]", "text-white");
+        item.classList.add("border-subtle", "text-[var(--text-main)]");
       });
-      button.classList.remove("border-white/15", "text-white");
-      button.classList.add("border-[var(--accent)]", "bg-[var(--accent)]", "text-[#0a0a0a]");
+      button.classList.remove("border-subtle", "text-[var(--text-main)]");
+      button.classList.add("border-[var(--accent)]", "bg-[var(--accent)]", "text-white");
     });
   });
 
@@ -154,11 +147,11 @@ export function openProductDetail(productId) {
     quantityInput.value = Math.max(1, Number(quantityInput.value || 1) - 1);
   });
   body.querySelector("#quantityPlus")?.addEventListener("click", () => {
-    quantityInput.value = Math.min(20, Number(quantityInput.value || 1) + 1);
+    quantityInput.value = Math.min(10, Number(quantityInput.value || 1) + 1);
   });
 
   const add = (goToCart = false) => {
-    const quantity = Math.min(20, Math.max(1, Number(quantityInput.value || 1)));
+    const quantity = Math.min(10, Math.max(1, Number(quantityInput.value || 1)));
     addToCart({ ...product, selectedSize }, quantity);
     closeProductDetail();
     if (goToCart) openCart();
@@ -169,6 +162,8 @@ export function openProductDetail(productId) {
 
   modal.classList.remove("hidden");
   modal.classList.add("flex");
+  // Opcional: Fade in sutil
+  setTimeout(() => { modal.style.opacity = '1'; }, 10);
   document.body.classList.add("overflow-hidden");
 }
 

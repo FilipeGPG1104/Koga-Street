@@ -3,6 +3,6 @@
 // Este arquivo mantém apenas configurações públicas do site.
 
 export const SITE_CONFIG = {
-  instagramUrl: "https://www.instagram.com/koga.street/",
-  instagramHandle: "@koga.street",
+  instagramUrl: "https://www.instagram.com/crisamaraljoias/",
+  instagramHandle: "@crisamaraljoias",
 };

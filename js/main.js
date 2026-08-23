@@ -27,7 +27,7 @@ function bindInlineCompatibility() {
 }
 
 function fixInstagramLinks() {
-  document.querySelectorAll('a[href*="instagram.com/koga.street"]').forEach((link) => {
+  document.querySelectorAll('a[href*="instagram.com"]').forEach((link) => {
     link.href = SITE_CONFIG.instagramUrl;
     link.target = "_blank";
     link.rel = "noopener noreferrer";

@@ -134,36 +134,41 @@ function renderCart() {
   if (!cart.length) {
     container.innerHTML = `
       <div class="h-full flex flex-col items-center justify-center text-center py-16">
-        <span class="text-4xl mb-4">🛒</span>
-        <p class="font-display uppercase text-lg">Seu carrinho está vazio</p>
-        <p class="text-white/40 text-sm mt-2">Escolha uma peça e adicione ao carrinho.</p>
+        <i data-lucide="shopping-bag" class="w-10 h-10 stroke-[1] text-[var(--text-muted)] mb-4"></i>
+        <p class="font-display text-lg text-[var(--text-main)]">Sua sacola está vazia</p>
+        <p class="text-[var(--text-muted)] text-sm mt-2 font-light">Explore a coleção e encontre peças exclusivas.</p>
       </div>`;
+    if (window.lucide) window.lucide.createIcons();
     totalEl.textContent = formatBRL(0);
     return;
   }
 
   container.innerHTML = cart.map((item) => `
-    <div class="flex gap-4 py-4 border-b border-white/10">
-      <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}" class="w-20 h-24 object-cover rounded-xl bg-white/[0.03]" />
-      <div class="min-w-0 flex-1">
+    <div class="flex gap-5 py-5 border-b border-[var(--border-light)]">
+      <img src="${escapeHtml(item.image_url)}" alt="${escapeHtml(item.name)}" class="w-20 h-24 object-cover rounded-sm bg-[var(--bg)]" />
+      <div class="min-w-0 flex-1 flex flex-col justify-between">
         <div class="flex justify-between gap-3">
           <div>
-            <h4 class="font-display uppercase text-sm truncate">${escapeHtml(item.name)}</h4>
-            <p class="text-white/40 text-xs mt-1">Tamanho: ${escapeHtml(item.selectedSize)}</p>
+            <h4 class="font-display text-base text-[var(--text-main)] truncate">${escapeHtml(item.name)}</h4>
+            <p class="text-[var(--text-muted)] text-xs mt-1 font-light">Tamanho: ${escapeHtml(item.selectedSize)}</p>
           </div>
-          <button type="button" data-remove="${escapeHtml(item.key)}" class="text-white/30 hover:text-[var(--accent)]" aria-label="Remover">×</button>
+          <button type="button" data-remove="${escapeHtml(item.key)}" class="text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors p-1" aria-label="Remover">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
         </div>
-        <div class="flex items-center justify-between mt-4">
-          <div class="flex items-center border border-white/15 rounded-full overflow-hidden">
-            <button type="button" data-minus="${escapeHtml(item.key)}" class="w-7 h-7 text-xs hover:bg-white/10">−</button>
-            <span class="w-8 text-center text-xs">${item.quantity}</span>
-            <button type="button" data-plus="${escapeHtml(item.key)}" class="w-7 h-7 text-xs hover:bg-white/10">+</button>
+        <div class="flex items-center justify-between mt-3">
+          <div class="flex items-center border-subtle rounded-sm overflow-hidden bg-[var(--bg)]">
+            <button type="button" data-minus="${escapeHtml(item.key)}" class="w-8 h-8 text-xs hover:bg-[var(--border-light)] transition-colors text-[var(--text-main)]">−</button>
+            <span class="w-8 text-center text-xs font-medium">${item.quantity}</span>
+            <button type="button" data-plus="${escapeHtml(item.key)}" class="w-8 h-8 text-xs hover:bg-[var(--border-light)] transition-colors text-[var(--text-main)]">+</button>
           </div>
-          <span class="font-semibold text-sm">${formatBRL(item.price * item.quantity)}</span>
+          <span class="font-medium text-sm text-[var(--text-main)]">${formatBRL(item.price * item.quantity)}</span>
         </div>
       </div>
     </div>
   `).join("");
+
+  if (window.lucide) window.lucide.createIcons();
 
   container.querySelectorAll("[data-remove]").forEach((button) => button.addEventListener("click", () => removeFromCart(button.dataset.remove)));
   container.querySelectorAll("[data-minus]").forEach((button) => button.addEventListener("click", () => changeCartQuantity(button.dataset.minus, -1)));
@@ -182,8 +187,9 @@ export function updateCartBadge() {
 
 function showCartToast(message) {
   const toast = document.getElementById("cartToast");
-  if (!toast) return;
-  toast.textContent = message;
+  const msgEl = document.getElementById("cartToastMsg");
+  if (!toast || !msgEl) return;
+  msgEl.textContent = message;
   toast.classList.remove("translate-y-4", "opacity-0");
   clearTimeout(showCartToast.timeout);
   showCartToast.timeout = setTimeout(() => {
